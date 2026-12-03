@@ -1,0 +1,18 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# University assessment brief (not mine to publish)
+Coursework Specification*.pdf
+
+# Draft Word/PDF exports of the report (the Markdown source is tracked)
+report/*.docx
+report/*.pdf
