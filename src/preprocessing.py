@@ -42,12 +42,14 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
                        (that information is already in InternetService / PhoneService)
     drop_total       : drop TotalCharges (almost exactly tenure x MonthlyCharges, r = 0.9996)
     add_features     : add tenure_group, n_services and avg_monthly_spend
+    drop_cols        : extra columns to remove, e.g. sensitive attributes for a 'blind' model
     """
 
-    def __init__(self, recode_redundant=True, drop_total=False, add_features=False):
+    def __init__(self, recode_redundant=True, drop_total=False, add_features=False, drop_cols=()):
         self.recode_redundant = recode_redundant
         self.drop_total = drop_total
         self.add_features = add_features
+        self.drop_cols = drop_cols
 
     def fit(self, X, y=None):
         return self
@@ -69,6 +71,8 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
                                               X["MonthlyCharges"])
         if self.drop_total:
             X = X.drop(columns="TotalCharges")
+        if self.drop_cols:
+            X = X.drop(columns=list(self.drop_cols))
         return X
 
 
