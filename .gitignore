@@ -13,6 +13,5 @@ Thumbs.db
 # University assessment brief (not mine to publish)
 Coursework Specification*.pdf
 
-# Draft Word/PDF exports of the report (the Markdown source is tracked)
-report/*.docx
-report/*.pdf
+# The written report is submitted separately and kept out of the public repository
+report/
