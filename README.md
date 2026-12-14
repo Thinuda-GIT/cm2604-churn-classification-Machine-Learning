@@ -21,10 +21,10 @@ Held-out test set: 1,409 customers, 374 churners. The primary metric is F1 for t
 
 - **Recommended model:** tuned Random Forest (200 trees, min_samples_leaf 5, min_samples_split 20,
   `class_weight='balanced'`), deployed **without** gender, SeniorCitizen, Partner or Dependents.
-  Without them, test F1 is 0.641. Tuned Logistic Regression is kept as the interpretable benchmark.
+  Without them, test F1 is 0.634 (0.641 with them). Tuned Logistic Regression is kept as the interpretable benchmark.
 - **Main churn drivers:** month-to-month contract, short tenure, fibre-optic internet, electronic-check
   payment, and no online security or tech support.
-- **Fairness:** no gender bias. Recall is significantly lower for churners with a partner or dependents,
+- **Fairness:** no gender bias. Recall is 16–19 points lower for churners with a partner or dependents,
   and seniors have a higher false-positive rate. Removing the attributes does not close these gaps,
   because other features act as proxies (details in notebook 05).
 
